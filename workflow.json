@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Financial Data",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Financial Analysis Coordinator (Manager)",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "spending_agent",
+      "type": "Agent",
+      "label": "Spending Behavior Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "risk_goals_agent",
+      "type": "Agent",
+      "label": "Risk & Goals Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "projection_agent",
+      "type": "Agent",
+      "label": "Projection Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "insight_agent",
+      "type": "Agent",
+      "label": "AI Insight Engine Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "scheduler_node",
+      "type": "Conditional",
+      "label": "Scheduled: Weekly Mon 8:00 AM ET",
+      "nodeCategory": "conditional"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Dashboard Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "spending_agent" },
+    { "source": "manager_agent", "target": "risk_goals_agent" },
+    { "source": "manager_agent", "target": "projection_agent" },
+    { "source": "input_node", "target": "insight_agent" },
+    { "source": "insight_agent", "target": "scheduler_node" },
+    { "source": "manager_agent", "target": "output_node" },
+    { "source": "insight_agent", "target": "output_node" }
+  ]
+}

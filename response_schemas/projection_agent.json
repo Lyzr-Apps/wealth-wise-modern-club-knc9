@@ -1,0 +1,82 @@
+{
+  "agent_name": "Projection Agent",
+  "agent_id": "699328140c25ec1b99bc223f",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "projections": {
+        "type": "object",
+        "properties": {
+          "one_year": {
+            "type": "object",
+            "properties": {
+              "conservative": { "type": "number" },
+              "balanced": { "type": "number" },
+              "aggressive": { "type": "number" }
+            },
+            "required": ["conservative", "balanced", "aggressive"],
+            "additionalProperties": false
+          },
+          "five_year": {
+            "type": "object",
+            "properties": {
+              "conservative": { "type": "number" },
+              "balanced": { "type": "number" },
+              "aggressive": { "type": "number" }
+            },
+            "required": ["conservative", "balanced", "aggressive"],
+            "additionalProperties": false
+          },
+          "ten_year": {
+            "type": "object",
+            "properties": {
+              "conservative": { "type": "number" },
+              "balanced": { "type": "number" },
+              "aggressive": { "type": "number" }
+            },
+            "required": ["conservative", "balanced", "aggressive"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["one_year", "five_year", "ten_year"],
+        "additionalProperties": false
+      },
+      "yearly_breakdown": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "year": { "type": "number" },
+            "conservative_nominal": { "type": "number" },
+            "conservative_real": { "type": "number" },
+            "balanced_nominal": { "type": "number" },
+            "balanced_real": { "type": "number" },
+            "aggressive_nominal": { "type": "number" },
+            "aggressive_real": { "type": "number" }
+          },
+          "required": ["year", "conservative_nominal", "conservative_real", "balanced_nominal", "balanced_real", "aggressive_nominal", "aggressive_real"],
+          "additionalProperties": false
+        }
+      },
+      "assumptions": {
+        "type": "object",
+        "properties": {
+          "inflation_rate": { "type": "number" },
+          "conservative_return": { "type": "number" },
+          "balanced_return": { "type": "number" },
+          "aggressive_return": { "type": "number" },
+          "monthly_contribution": { "type": "number" },
+          "current_savings": { "type": "number" }
+        },
+        "required": ["inflation_rate", "conservative_return", "balanced_return", "aggressive_return", "monthly_contribution", "current_savings"],
+        "additionalProperties": false
+      },
+      "projection_summary": { "type": "string" }
+    },
+    "required": ["projections", "yearly_breakdown", "assumptions", "projection_summary"],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "agent_name": "Financial Analysis Coordinator",
+  "agent_id": "6993285965a6fa76cd61714b",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "discipline_score": { "type": "number" },
+      "daily_savings_target": { "type": "number" },
+      "monthly_savings_target": { "type": "number" },
+      "spending_analysis": {
+        "type": "object",
+        "properties": {
+          "category_analysis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": { "type": "string" },
+                "current_spending": { "type": "number" },
+                "recommended_spending": { "type": "number" },
+                "difference": { "type": "number" },
+                "health_status": { "type": "string" },
+                "percentage_of_income": { "type": "number" }
+              },
+              "required": ["category", "current_spending", "recommended_spending", "difference", "health_status", "percentage_of_income"],
+              "additionalProperties": false
+            }
+          },
+          "micro_savings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": { "type": "string" },
+                "suggestion": { "type": "string" },
+                "monthly_savings": { "type": "number" },
+                "yearly_savings": { "type": "number" }
+              },
+              "required": ["category", "suggestion", "monthly_savings", "yearly_savings"],
+              "additionalProperties": false
+            }
+          },
+          "total_potential_monthly_savings": { "type": "number" },
+          "total_potential_yearly_savings": { "type": "number" },
+          "spending_health_summary": { "type": "string" }
+        },
+        "required": ["category_analysis", "micro_savings", "total_potential_monthly_savings", "total_potential_yearly_savings", "spending_health_summary"],
+        "additionalProperties": false
+      },
+      "risk_and_goals": {
+        "type": "object",
+        "properties": {
+          "emergency_fund": {
+            "type": "object",
+            "properties": {
+              "safety_score": { "type": "number" },
+              "months_covered": { "type": "number" },
+              "alert_triggered": { "type": "boolean" },
+              "alert_message": { "type": "string" },
+              "recommendation": { "type": "string" }
+            },
+            "required": ["safety_score", "months_covered", "alert_triggered", "alert_message", "recommendation"],
+            "additionalProperties": false
+          },
+          "goals_analysis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "goal_name": { "type": "string" },
+                "target_amount": { "type": "number" },
+                "current_progress": { "type": "number" },
+                "required_monthly_savings": { "type": "number" },
+                "achievement_probability": { "type": "number" },
+                "months_to_achieve": { "type": "number" },
+                "recommendation": { "type": "string" }
+              },
+              "required": ["goal_name", "target_amount", "current_progress", "required_monthly_savings", "achievement_probability", "months_to_achieve", "recommendation"],
+              "additionalProperties": false
+            }
+          },
+          "overall_risk_assessment": { "type": "string" }
+        },
+        "required": ["emergency_fund", "goals_analysis", "overall_risk_assessment"],
+        "additionalProperties": false
+      },
+      "projections": {
+        "type": "object",
+        "properties": {
+          "one_year": {
+            "type": "object",
+            "properties": {
+              "conservative": { "type": "number" },
+              "balanced": { "type": "number" },
+              "aggressive": { "type": "number" }
+            },
+            "required": ["conservative", "balanced", "aggressive"],
+            "additionalProperties": false
+          },
+          "five_year": {
+            "type": "object",
+            "properties": {
+              "conservative": { "type": "number" },
+              "balanced": { "type": "number" },
+              "aggressive": { "type": "number" }
+            },
+            "required": ["conservative", "balanced", "aggressive"],
+            "additionalProperties": false
+          },
+          "ten_year": {
+            "type": "object",
+            "properties": {
+              "conservative": { "type": "number" },
+              "balanced": { "type": "number" },
+              "aggressive": { "type": "number" }
+            },
+            "required": ["conservative", "balanced", "aggressive"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["one_year", "five_year", "ten_year"],
+        "additionalProperties": false
+      },
+      "yearly_breakdown": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "year": { "type": "number" },
+            "conservative_nominal": { "type": "number" },
+            "conservative_real": { "type": "number" },
+            "balanced_nominal": { "type": "number" },
+            "balanced_real": { "type": "number" },
+            "aggressive_nominal": { "type": "number" },
+            "aggressive_real": { "type": "number" }
+          },
+          "required": ["year", "conservative_nominal", "conservative_real", "balanced_nominal", "balanced_real", "aggressive_nominal", "aggressive_real"],
+          "additionalProperties": false
+        }
+      },
+      "assumptions": {
+        "type": "object",
+        "properties": {
+          "inflation_rate": { "type": "number" },
+          "conservative_return": { "type": "number" },
+          "balanced_return": { "type": "number" },
+          "aggressive_return": { "type": "number" },
+          "monthly_contribution": { "type": "number" },
+          "current_savings": { "type": "number" }
+        },
+        "required": ["inflation_rate", "conservative_return", "balanced_return", "aggressive_return", "monthly_contribution", "current_savings"],
+        "additionalProperties": false
+      },
+      "analysis_summary": { "type": "string" }
+    },
+    "required": ["discipline_score", "daily_savings_target", "monthly_savings_target", "spending_analysis", "risk_and_goals", "projections", "yearly_breakdown", "assumptions", "analysis_summary"],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "agent_name": "Financial Analysis Coordinator",
+  "agent_id": "6993285965a6fa76cd61714b",
+  "description": "Coordinates spending analysis, risk/goal assessment, and projection sub-agents; aggregates results into unified dashboard output including Financial Discipline Score (0-100)",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "discipline_score": "number",
+    "daily_savings_target": "number",
+    "monthly_savings_target": "number",
+    "spending_analysis": {
+      "category_analysis": [
+        {
+          "category": "string",
+          "current_spending": "number",
+          "recommended_spending": "number",
+          "difference": "number",
+          "health_status": "string",
+          "percentage_of_income": "number"
+        }
+      ],
+      "micro_savings": [
+        {
+          "category": "string",
+          "suggestion": "string",
+          "monthly_savings": "number",
+          "yearly_savings": "number"
+        }
+      ],
+      "total_potential_monthly_savings": "number",
+      "total_potential_yearly_savings": "number",
+      "spending_health_summary": "string"
+    },
+    "risk_and_goals": {
+      "emergency_fund": {
+        "safety_score": "number",
+        "months_covered": "number",
+        "alert_triggered": "boolean",
+        "alert_message": "string",
+        "recommendation": "string"
+      },
+      "goals_analysis": [
+        {
+          "goal_name": "string",
+          "target_amount": "number",
+          "current_progress": "number",
+          "required_monthly_savings": "number",
+          "achievement_probability": "number",
+          "months_to_achieve": "number",
+          "recommendation": "string"
+        }
+      ],
+      "overall_risk_assessment": "string"
+    },
+    "projections": {
+      "one_year": {
+        "conservative": "number",
+        "balanced": "number",
+        "aggressive": "number"
+      },
+      "five_year": {
+        "conservative": "number",
+        "balanced": "number",
+        "aggressive": "number"
+      },
+      "ten_year": {
+        "conservative": "number",
+        "balanced": "number",
+        "aggressive": "number"
+      }
+    },
+    "yearly_breakdown": [
+      {
+        "year": "number",
+        "conservative_nominal": "number",
+        "conservative_real": "number",
+        "balanced_nominal": "number",
+        "balanced_real": "number",
+        "aggressive_nominal": "number",
+        "aggressive_real": "number"
+      }
+    ],
+    "assumptions": {
+      "inflation_rate": "number",
+      "conservative_return": "number",
+      "balanced_return": "number",
+      "aggressive_return": "number",
+      "monthly_contribution": "number",
+      "current_savings": "number"
+    },
+    "analysis_summary": "string"
+  },
+  "example_response": {
+    "discipline_score": 0,
+    "daily_savings_target": 0,
+    "monthly_savings_target": 0,
+    "spending_analysis": {
+      "category_analysis": [
+        {
+          "category": "sample string",
+          "current_spending": 0,
+          "recommended_spending": 0,
+          "difference": 0,
+          "health_status": "sample string",
+          "percentage_of_income": 0
+        }
+      ],
+      "micro_savings": [
+        {
+          "category": "sample string",
+          "suggestion": "sample string",
+          "monthly_savings": 0,
+          "yearly_savings": 0
+        }
+      ],
+      "total_potential_monthly_savings": 0,
+      "total_potential_yearly_savings": 0,
+      "spending_health_summary": "sample string"
+    },
+    "risk_and_goals": {
+      "emergency_fund": {
+        "safety_score": 0,
+        "months_covered": 0,
+        "alert_triggered": false,
+        "alert_message": "sample string",
+        "recommendation": "sample string"
+      },
+      "goals_analysis": [
+        {
+          "goal_name": "sample string",
+          "target_amount": 0,
+          "current_progress": 0,
+          "required_monthly_savings": 0,
+          "achievement_probability": 0,
+          "months_to_achieve": 0,
+          "recommendation": "sample string"
+        }
+      ],
+      "overall_risk_assessment": "sample string"
+    },
+    "projections": {
+      "one_year": {
+        "conservative": 0,
+        "balanced": 0,
+        "aggressive": 0
+      },
+      "five_year": {
+        "conservative": 0,
+        "balanced": 0,
+        "aggressive": 0
+      },
+      "ten_year": {
+        "conservative": 0,
+        "balanced": 0,
+        "aggressive": 0
+      }
+    },
+    "yearly_breakdown": [
+      {
+        "year": 0,
+        "conservative_nominal": 0,
+        "conservative_real": 0,
+        "balanced_nominal": 0,
+        "balanced_real": 0,
+        "aggressive_nominal": 0,
+        "aggressive_real": 0
+      }
+    ],
+    "assumptions": {
+      "inflation_rate": 0,
+      "conservative_return": 0,
+      "balanced_return": 0,
+      "aggressive_return": 0,
+      "monthly_contribution": 0,
+      "current_savings": 0
+    },
+    "analysis_summary": "sample string"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "agents": {
+    "spending_behavior_agent": {
+      "agent_id": "69932831116742bb4f6fc2ba",
+      "type": "sub-agent",
+      "name": "Spending Behavior Agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "risk_goals_agent": {
+      "agent_id": "69932813f8a2d647514822a9",
+      "type": "sub-agent",
+      "name": "Risk & Goals Agent",
+      "provider": "Google",
+      "model": "gemini-2.5-pro"
+    },
+    "projection_agent": {
+      "agent_id": "699328140c25ec1b99bc223f",
+      "type": "sub-agent",
+      "name": "Projection Agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    },
+    "financial_analysis_coordinator": {
+      "agent_id": "6993285965a6fa76cd61714b",
+      "type": "manager",
+      "name": "Financial Analysis Coordinator",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "69932831116742bb4f6fc2ba",
+        "69932813f8a2d647514822a9",
+        "699328140c25ec1b99bc223f"
+      ]
+    },
+    "ai_insight_engine": {
+      "agent_id": "699328590c25ec1b99bc2242",
+      "type": "independent",
+      "name": "AI Insight Engine Agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5"
+    }
+  },
+  "schedule": {
+    "ai_insight_engine": {
+      "schedule_id": "69932862399dfadeac3776b8",
+      "agent_id": "699328590c25ec1b99bc2242",
+      "cron_expression": "0 8 * * 1",
+      "timezone": "America/New_York",
+      "next_run": "2026-02-23T08:00:00-05:00",
+      "is_active": true
+    }
+  }
+}

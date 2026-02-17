@@ -1,0 +1,58 @@
+{
+  "agent_name": "AI Insight Engine Agent",
+  "agent_id": "699328590c25ec1b99bc2242",
+  "description": "Generates natural-language explanations of financial trends, weekly summaries, and motivational messages based on user progress and discipline score",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "weekly_summary": "string",
+    "trend_explanations": [
+      {
+        "trend_title": "string",
+        "explanation": "string",
+        "trend_type": "string"
+      }
+    ],
+    "motivational_message": "string",
+    "actionable_tips": [
+      {
+        "tip_title": "string",
+        "tip_description": "string"
+      }
+    ],
+    "alerts": [
+      {
+        "alert_title": "string",
+        "alert_message": "string",
+        "severity": "string"
+      }
+    ],
+    "generated_at": "string"
+  },
+  "example_response": {
+    "weekly_summary": "sample string",
+    "trend_explanations": [
+      {
+        "trend_title": "sample string",
+        "explanation": "sample string",
+        "trend_type": "sample string"
+      }
+    ],
+    "motivational_message": "sample string",
+    "actionable_tips": [
+      {
+        "tip_title": "sample string",
+        "tip_description": "sample string"
+      }
+    ],
+    "alerts": [
+      {
+        "alert_title": "sample string",
+        "alert_message": "sample string",
+        "severity": "sample string"
+      }
+    ],
+    "generated_at": "sample string"
+  }
+}

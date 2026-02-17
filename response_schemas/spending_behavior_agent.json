@@ -1,0 +1,47 @@
+{
+  "agent_name": "Spending Behavior Agent",
+  "agent_id": "69932831116742bb4f6fc2ba",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "category_analysis": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "category": { "type": "string" },
+            "current_spending": { "type": "number" },
+            "recommended_spending": { "type": "number" },
+            "difference": { "type": "number" },
+            "health_status": { "type": "string" },
+            "percentage_of_income": { "type": "number" }
+          },
+          "required": ["category", "current_spending", "recommended_spending", "difference", "health_status", "percentage_of_income"],
+          "additionalProperties": false
+        }
+      },
+      "micro_savings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "category": { "type": "string" },
+            "suggestion": { "type": "string" },
+            "monthly_savings": { "type": "number" },
+            "yearly_savings": { "type": "number" }
+          },
+          "required": ["category", "suggestion", "monthly_savings", "yearly_savings"],
+          "additionalProperties": false
+        }
+      },
+      "total_potential_monthly_savings": { "type": "number" },
+      "total_potential_yearly_savings": { "type": "number" },
+      "spending_health_summary": { "type": "string" }
+    },
+    "required": ["category_analysis", "micro_savings", "total_potential_monthly_savings", "total_potential_yearly_savings", "spending_health_summary"],
+    "additionalProperties": false
+  }
+}

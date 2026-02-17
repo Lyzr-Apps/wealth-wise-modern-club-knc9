@@ -1,0 +1,55 @@
+{
+  "agent_name": "AI Insight Engine Agent",
+  "agent_id": "699328590c25ec1b99bc2242",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "weekly_summary": { "type": "string" },
+      "trend_explanations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "trend_title": { "type": "string" },
+            "explanation": { "type": "string" },
+            "trend_type": { "type": "string" }
+          },
+          "required": ["trend_title", "explanation", "trend_type"],
+          "additionalProperties": false
+        }
+      },
+      "motivational_message": { "type": "string" },
+      "actionable_tips": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tip_title": { "type": "string" },
+            "tip_description": { "type": "string" }
+          },
+          "required": ["tip_title", "tip_description"],
+          "additionalProperties": false
+        }
+      },
+      "alerts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "alert_title": { "type": "string" },
+            "alert_message": { "type": "string" },
+            "severity": { "type": "string" }
+          },
+          "required": ["alert_title", "alert_message", "severity"],
+          "additionalProperties": false
+        }
+      },
+      "generated_at": { "type": "string" }
+    },
+    "required": ["weekly_summary", "trend_explanations", "motivational_message", "actionable_tips", "alerts", "generated_at"],
+    "additionalProperties": false
+  }
+}
